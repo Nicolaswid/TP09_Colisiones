@@ -1,0 +1,18 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class InteractionArea : MonoBehaviour
+{
+
+    public ScoreUIManager scoreUIMgr;
+
+    void OnCollisionEnter(Collision col){
+        
+        if(col.gameObject.CompareTag("Pickable")){
+            Debug.Log("Hubo Colisión con un pickable");
+            Destroy(col.gameObject);
+            scoreUIMgr.AddPointAndUpdateScoreUI();
+        }
+    }
+}
